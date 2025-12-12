@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    restart: always
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+    restart: always
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "4003:4003"
+    environment:
+      - PORT=4003
+    restart: always
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - AUTH_SERVICE_URL=http://auth-service:4001
+      - USER_SERVICE_URL=http://user-service:4002
+      - PRODUCT_SERVICE_URL=http://product-service:4003
+    depends_on:
+      - auth-service
+      - user-service
+      - product-service
+    restart: always

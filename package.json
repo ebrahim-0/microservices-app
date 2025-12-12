@@ -1,0 +1,21 @@
+{
+  "name": "microservices-app",
+  "private": true,
+  "scripts": {
+    "auth": "npm --prefix auth-service run dev",
+    "auth-start": "npm --prefix auth-service run start",
+    "user": "npm --prefix user-service run dev",
+    "user-start": "npm --prefix user-service run start",
+    "product": "npm --prefix product-service run dev",
+    "product-start": "npm --prefix product-service run start",
+    "gateway": "npm --prefix api-gateway run dev",
+    "gateway-start": "npm --prefix api-gateway run start",
+    "dev": "npm-run-all --parallel auth user product gateway",
+    "start": "npm-run-all --parallel auth-start user-start product-start gateway-start",
+    "dev:docker": "docker compose -f docker-compose.dev.yml up --build",
+    "start:docker": "docker compose up --build"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
